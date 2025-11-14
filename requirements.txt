@@ -1,0 +1,29 @@
+streamlit==1.36.0
+langchain-groq==0.1.9
+langchain-community==0.2.10
+langgraph==0.1.14
+langchain-huggingface==0.0.3
+sentence-transformers==3.0.1
+pymupdf==1.24.7
+docx2txt==0.8
+chromadb==0.5.3
+duckduckgo-search==6.0.0
+chardet==5.2.0
+charset-normalizer==3.3.2
+pytesseract==0.3.10from openai import OpenAI
+
+NVIDIA_API_KEY = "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"
+NIM_ENDPOINT_URL = "https://integrate.api.nvidia.com/v1"
+NIM_MODEL = "nvidia/llama-3.1-nemotron-ultra-253b-v1"
+
+def get_language_model_client():
+    """Initializes and returns the OpenAI client configured for NVIDIA NIM."""
+    if not NVIDIA_API_KEY or not NIM_ENDPOINT_URL:
+        raise ValueError("Please set the NVIDIA_API_KEY and NIM_ENDPOINT_URL environment variables.")
+    client = OpenAI(
+        base_url=NIM_ENDPOINT_URL,
+        api_key=NVIDIA_API_KEY,
+    )
+    return client
+pillow==10.4.0
+deep-translator==1.11.4
